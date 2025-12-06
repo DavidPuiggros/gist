@@ -1,0 +1,81 @@
+[project]
+name = "gist"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "asgi-lifespan",
+    "fastapi>=0.115.12",
+    "httpx>=0.28.1",
+    "loguru>=0.7.3",
+    "matplotlib>=3.10.1",
+    "pandas>=2.2.3",
+    "prometheus-fastapi-instrumentator>=7.1.0",
+    "rich>=14.0.0",
+    "seaborn>=0.13.2",
+    "setuptools-scm>=8.3.1",
+    "typer>=0.15.2",
+    "uvicorn>=0.34.2",
+]
+
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=8.3.5",
+    "pytest-asyncio>=0.26.0",
+    "pytest-cov>=6.1.1",
+    "ruff>=0.11.7",
+    "uvicorn>=0.34.2",
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.package-data]
+"gist.static" = ["*"]
+
+
+[tool.setuptools_scm]
+version_scheme = "post-release"
+local_scheme = "no-local-version"
+
+
+[project.scripts]
+cli = "gist.entrypoints.main:app"   # if you have a click typer or main()
+
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["src"]
+
+
+[tool.ruff]
+line-length = 88  # or 120 if you prefer longer lines
+target-version = "py311"
+exclude = ["__pycache__", ".venv", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "COM812",
+    "D100", "D104",
+    "D203",          # we prefer not to have a blank line before the class (we use D211)
+    "D213",          # we prefer multi-line docstrings to start on the first line (we use D212)
+    # "D103",  # docstring for public functions
+    "S101",  # use of `assert` in tests
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+
+[tool.uv]
+package = true
+dev-dependencies = [
+    "mkdocs", # només si l’estàs usant
+    "mkdocs-material",
+]

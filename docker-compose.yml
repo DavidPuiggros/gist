@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    entrypoint: [ "uvicorn", "gist.main:app", "--host", "0.0.0.0", "--port", "8000" ]
+    ports:
+      - "${HOST_PORT:-8000}:8000"
+    restart: unless-stopped
+
+  console:
+    build: .
+    entrypoint: [ "cli" ]
+    stdin_open: true # Good for CLI tools
+    tty: true # Good for interactive CLI usage
+    restart: "no"
+    profiles:
+      - console

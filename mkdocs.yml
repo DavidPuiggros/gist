@@ -1,0 +1,10 @@
+site_name: Project gist
+site_description: Project Documentation
+site_author: spia.cat
+theme:
+  name: material
+
+nav:
+  - Inici: index.md
+
+docs_dir: docs
